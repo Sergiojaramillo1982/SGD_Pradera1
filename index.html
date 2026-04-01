@@ -1300,15 +1300,7 @@ document.getElementById("formObjetivos").addEventListener("submit", async functi
 
         if (!resp.ok) throw new Error("Fallo guardado en SheetDB");
 
-        // 2) Enviar notificación por correo (FormSubmit)
-        if (registro.nombres || registro.apellidos) {
-          const nombreCompleto = (registro.nombres || "") + " " + (registro.apellidos || "");
-          document.getElementById("mensajeCorreo").value = `El usuario ${nombreCompleto.trim()} ha completado su evaluación y registró sus logros.\nCompetencias: ${competenciasScore} | Logros: ${logrosScore} | Final: ${finalScore}`;
-          const formCorreo = document.getElementById("correo-form-email");
-          const formDataCorreo = new FormData(formCorreo);
-          await fetch(formCorreo.action, { method: "POST", body: formDataCorreo, redirect: 'manual' });
-        }
-
+        
         // Guardar logros en memoria y pintarlos en el reporte
         window.datosLogros = registro;
         renderLogrosDetalle(registro);
@@ -1332,14 +1324,7 @@ document.getElementById("formObjetivos").addEventListener("submit", async functi
     });
   </script>
 
-
-  <form id="correo-form-email" action="https://formsubmit.co/generalistath@gmail.com" method="POST" style="display: none;">
-    <input type="hidden" name="_subject" value="📝 Evaluación completada">
-    <input type="hidden" name="mensaje" id="mensajeCorreo" value="">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_next" value="about:blank">
-  </form>
-
+ 
   <div id="loaderOverlay" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
     <div class="bg-white p-6 rounded-2xl shadow-lg flex flex-col items-center">
       <div class="animate-spin rounded-full h-12 w-12 border-b-4 border-blue-600 mb-3"></div>
